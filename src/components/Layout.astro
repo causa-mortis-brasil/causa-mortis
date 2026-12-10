@@ -2,6 +2,7 @@
 import { Font } from "astro:assets";
 import "../styles/global.css";
 import Loader from "./Loader.astro";
+import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 
 interface Props {
@@ -61,6 +62,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 
     <slot />
 
+    <Analytics />
     <SpeedInsights />
   </body>
 </html>
