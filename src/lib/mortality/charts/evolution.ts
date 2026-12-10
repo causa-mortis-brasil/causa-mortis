@@ -186,8 +186,13 @@ export function init(
             },
             label: {
               show: true,
-              position: "insideTop",
+              position: "insideBottomRight",
+              rotate: 90,
+              align: "left",
+              verticalAlign: "bottom",
               color: themeColor("--color-gray-600", { forceLight }),
+              textBorderColor: labelHaloColor,
+              textBorderWidth: LABEL_HALO_WIDTH,
               fontSize: 11,
             },
             data: [
