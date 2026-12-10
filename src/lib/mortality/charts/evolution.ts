@@ -19,7 +19,12 @@ import { echarts } from "../echarts-core";
 import { evolutionChartTitle, setChartTitle } from "../chart-titles";
 import { indexOf } from "../dimensions";
 import { formatInteger, formatRate } from "../format";
-import { chartGridColor, themeColor, tooltipStyle } from "../palette";
+import {
+  chartGridColor,
+  chartSurfaceColor,
+  themeColor,
+  tooltipStyle,
+} from "../palette";
 import type { FiltersStore } from "../filters";
 import { setupChartShare } from "../share";
 import type { Dimensions, Filters } from "../types";
@@ -30,6 +35,7 @@ const EXPORT_SIZE = { width: EXPORT_WIDTH, height: 560 };
 const GRID_TOP = 24;
 const GRID_BOTTOM = 32;
 const AXIS_LINE_WIDTH = 2;
+const LABEL_HALO_WIDTH = 3;
 const PRELIMINARY_AREA_START_OFFSET = 0.4;
 
 type YearPoint = [number, number];
@@ -41,6 +47,7 @@ function withLastPointLabel(
   data: number[],
   position: "top" | "bottom",
   color: string,
+  haloColor: string,
   formatter: string,
 ): LinePoint[] {
   return data.map((value, index) => {
@@ -51,8 +58,11 @@ function withLastPointLabel(
           label: {
             show: true,
             position,
+            align: "right",
             formatter,
             color,
+            textBorderColor: haloColor,
+            textBorderWidth: LABEL_HALO_WIDTH,
             fontSize: 11,
             fontWeight: 600,
           },
@@ -108,6 +118,7 @@ export function init(
       (standardized[lastIndex] ?? 0) >= (crude[lastIndex] ?? 0);
     const standardizedColor = themeColor("--color-rate-500", { forceLight });
     const crudeColor = themeColor("--color-gray-500", { forceLight });
+    const labelHaloColor = chartSurfaceColor({ forceLight });
     const axisLineStyle = {
       color: themeColor("--color-gray-500", { forceLight }),
       width: AXIS_LINE_WIDTH,
@@ -115,7 +126,7 @@ export function init(
 
     return {
       animation: animate,
-      grid: { left: 48, right: 80, top: GRID_TOP, bottom: GRID_BOTTOM },
+      grid: { left: 48, right: 16, top: GRID_TOP, bottom: GRID_BOTTOM },
       tooltip: {
         trigger: "axis",
         valueFormatter: (value) => formatRate(Number(value)),
@@ -161,6 +172,7 @@ export function init(
             standardized,
             standardizedIsHigher ? "top" : "bottom",
             standardizedColor,
+            labelHaloColor,
             "Padronizada por idade",
           ),
           color: standardizedColor,
@@ -214,6 +226,7 @@ export function init(
             crude,
             standardizedIsHigher ? "bottom" : "top",
             crudeColor,
+            labelHaloColor,
             "Bruta",
           ),
           color: crudeColor,
